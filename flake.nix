@@ -66,6 +66,14 @@
       url = "github:noctalia-dev/noctalia-shell/cachix";
     };
 
+    # Luciole file manager — replaces Nemo (not in nixpkgs). Doubles as
+    # the xdg-desktop-portal FileChooser backend for browser Save/Open
+    # dialogs. Cachix branch: same guaranteed-cache-hit convention as
+    # noctalia above; no nixpkgs.follows.
+    luciole = {
+      url = "github:noctalia-dev/luciole/cachix";
+    };
+
     omp = {
       url = "github:can1357/oh-my-pi";
       inputs.nixpkgs.follows = "nixpkgs";

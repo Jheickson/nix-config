@@ -111,12 +111,12 @@ in {
         default_floating = true;
       }
       {
-        match.app_id = ["^file-roller$" "^org.gnome.FileRoller$" "^org.Nemo$" "^nemo$"];
+        match.app_id = ["^file-roller$" "^org.gnome.FileRoller$" "^dev.noctalia.luciole$"];
         default_floating = true;
       }
-      # Save/Open chooser (xdg-desktop-portal-gtk): same 800x550 footprint.
+      # Save/Open chooser: luciole primary backend, gtk fallback.
       {
-        match.app_id = "^xdg-desktop-portal-gtk$";
+        match.app_id = ["^dev.noctalia.luciole-chooser$" "^xdg-desktop-portal-gtk$"];
         default_floating = true;
         default_floating_size_px = {
           width = 800;

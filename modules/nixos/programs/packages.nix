@@ -1,6 +1,7 @@
 {
   pkgs,
   config,
+  inputs,
   ...
 }: let
   # Set this to true for Wayland, false for X11
@@ -78,9 +79,6 @@ in {
       # slack
       # telegram-desktop
       # googleearth-pro
-      nemo
-      nemo-preview
-      nemo-with-extensions
       # thunar
       # whatsapp-for-linux
       # zapzap
@@ -204,6 +202,12 @@ in {
       # siji
       # termsyn
       # nerdfonts # Big package. Font is already being set on stylix.nix
+    ]
+    ++ [
+      # Luciole — replaces nemo/nemo-preview/nemo-with-extensions. Comes from
+      # the luciole flake input (not in nixpkgs); also registered as the
+      # xdg-desktop-portal FileChooser backend in desktop/xdg.nix.
+      inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
     ]
     ++ (
       if useWayland

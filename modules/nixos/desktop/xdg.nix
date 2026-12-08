@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
 {
   xdg.portal = {
     enable = true;
@@ -9,16 +9,17 @@
           "gnome"
           "gtk"
         ];
-        # gnome backend delegates FileChooser to org.gnome.Nautilus over D-Bus
-        # (hardcoded), which isn't installed. Force gtk so Save/Open dialogs
-        # render directly instead of failing silently.
-        "org.freedesktop.impl.portal.FileChooser" = "gtk";
+        # gnome backend delegates FileChooser to org.gnome.Nautilus over
+        # D-Bus (hardcoded), which isn't installed. Luciole is the primary
+        # backend (also the browser Save/Open picker); gtk stays as fallback.
+        "org.freedesktop.impl.portal.FileChooser" = [ "luciole" "gtk" ];
         "org.freedesktop.impl.portal.ScreenCast" = "gnome";
         "org.freedesktop.impl.portal.Screenshot" = "gnome";
         "org.freedesktop.impl.portal.RemoteDesktop" = "gnome";
       };
     };
     extraPortals = [
+      inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default
       pkgs.xdg-desktop-portal-gtk
       pkgs.xdg-desktop-portal-gnome
       pkgs.xdg-desktop-portal-wlr

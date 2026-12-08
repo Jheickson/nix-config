@@ -10,8 +10,8 @@
     GTK_ICON_THEME = "Papirus-Dark";
     GTK_THEME = "Colloid-Dark";
   };
-  # Nemo needs gvfs for trash/network mounts and dconf for its preferences
-  # (incl. the "Open in Terminal" override in programs/utilities/nemo.nix).
+  # Luciole needs gvfs for trash and network mounts. dconf stays enabled
+  # for gnome-control-center (Mod+U bind) and other GNOME bits.
   services.gvfs.enable = true;
   programs.dconf.enable = true;
 }

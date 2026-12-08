@@ -136,14 +136,17 @@ let
       matches = [
         { app-id = "file-roller"; }
         { app-id = "org.gnome.FileRoller"; }
-        { app-id = "org.Nemo"; }
-        { app-id = "nemo"; }
+        { app-id = "dev.noctalia.luciole"; }
       ];
       open-floating = true;
     }
-    # Save/Open file chooser (xdg-desktop-portal-gtk): same footprint as Nemo (800x550)
+    # Save/Open file chooser portal: luciole primary backend, gtk fallback
+    # (same 800x550 footprint as the old nemo-sized picker)
     {
-      matches = [ { app-id = "xdg-desktop-portal-gtk"; } ];
+      matches = [
+        { app-id = "dev.noctalia.luciole-chooser"; }
+        { app-id = "xdg-desktop-portal-gtk"; }
+      ];
       open-floating = true;
       default-column-width.fixed = 800;
       default-window-height.fixed = 550;

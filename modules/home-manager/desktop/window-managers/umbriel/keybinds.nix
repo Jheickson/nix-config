@@ -83,7 +83,7 @@
     "Mod+Shift+B" = "spawn zen-beta";
     "Mod+Shift+C" = "spawn code";
     "Mod+Shift+N" = "spawn ${pkgs.ghostty}/bin/ghostty --class=ghostty-nvim -e nvim";
-    "Mod+E" = "spawn nemo";
+    "Mod+E" = "spawn luciole";
     "Mod+U" = "spawn env XDG_CURRENT_DESKTOP=gnome gnome-control-center";
 
     # ── Focus / Navigation ──────────────────────────────────────────
