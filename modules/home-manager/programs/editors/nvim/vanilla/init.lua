@@ -378,9 +378,23 @@ vim.api.nvim_create_autocmd("LspAttach", {
 -- PLUGINS via vim.pack
 -- =============================================================================
 
+-- mochi.nvim: download/build the Rust engine on first install and every
+-- update. Must be registered before vim.pack.add so the first install is
+-- covered too. Releases ship a prebuilt engine (curl + SHA-256 check); cargo
+-- 1.99 covers master-branch builds as fallback.
+vim.api.nvim_create_autocmd("PackChanged", {
+	callback = function(ev)
+		local data = ev.data
+		if data.spec.name == "mochi.nvim" and data.kind ~= "delete" then
+			vim.system({ "nvim", "-l", "build.lua" }, { cwd = data.path }):wait()
+		end
+	end,
+})
+
 vim.pack.add({
 	{ src = "https://github.com/Saghen/blink.lib", version = "main" },
 	{ src = "https://github.com/Saghen/blink.cmp", version = "main" },
+	{ src = "https://github.com/kawre/mochi.nvim", version = vim.version.range("*") },
 	"https://github.com/rmagatti/auto-session",
 	"https://github.com/stevearc/conform.nvim",
 	"https://github.com/mfussenegger/nvim-dap",
@@ -388,6 +402,12 @@ vim.pack.add({
 	"https://github.com/lervag/vimtex",
 	"https://github.com/3rd/image.nvim",
 })
+
+-- mochi.nvim registers its :Mochi commands (inspect, playground, ...) only
+-- through setup(); the Lua API itself works without it.
+pcall(function()
+	require("mochi").setup()
+end)
 
 -- Inline image previews use the Kitty graphics protocol, supported by Ghostty.
 -- image.nvim discovers Markdown image links and renders them next to the source.
