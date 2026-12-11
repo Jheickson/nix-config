@@ -165,11 +165,16 @@ in {
         };
 
         outputs = {
-          "eDP-1" = {
+          "DP-2" = {
+            mode = {
+              width = 1920;
+              height = 1080;
+              refresh = 60.000;
+            };
             scale = 1.0;
             position = {
-              x = 1920;
-              y = 900;
+              x = 0;
+              y = 0;
             };
           };
           "HDMI-A-1" = {
@@ -180,8 +185,20 @@ in {
             };
             scale = 1.0;
             position = {
-              x = 0;
+              x = 1920;
               y = 0;
+            };
+          };
+          "eDP-1" = {
+            mode = {
+              width = 1920;
+              height = 1080;
+              refresh = 60.049;
+            };
+            scale = 1.0;
+            position = {
+              x = 961;
+              y = 1080;
             };
           };
         };
