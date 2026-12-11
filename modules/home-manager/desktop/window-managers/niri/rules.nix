@@ -61,7 +61,6 @@ let
       matches = [
         { app-id = "zen-beta"; }
         { app-id = "firefox"; }
-        { app-id = "chromium-browser"; }
         { app-id = "edge"; }
       ];
       open-on-workspace = "2-browsing";
@@ -107,13 +106,13 @@ let
     }
 
     # ── Coding workspace ──────────────────────────────────────────────────────
-    # VSCode, Bruno, dedicated nvim terminal — tiled at 50% width on workspace 3.
+    # Bruno, dedicated nvim terminal — tiled at 50% width on workspace 3.
+    # VSCode is pinned to DP-2 in the output-pinning section below.
     # Bruno reports app-id "electron" (generic), so match by title to scope.
     # nvim ghostty launched via Mod+Shift+N with `--class=ghostty-nvim`; generic
     # ghostty windows keep default placement.
     {
       matches = [
-        { app-id = "code"; }
         { app-id = "ghostty-nvim"; }
         { app-id = "electron"; title = "^Bruno"; }
       ];
@@ -198,15 +197,30 @@ let
       open-floating = true;
     }
 
-    # ── Social workspace ──────────────────────────────────────────────────────
-    # Ferdium (chat) + music player at 50/50 on workspace 2, both blocked from screencast.
+    # ── Output pinning ────────────────────────────────────────────────────────
+    # DP-2 (vertical monitor): full-width columns for Chromium, qBittorrent,
+    # Nicotine+, OBS and VSCode.
+    # eDP-1 (laptop panel): Ferdium + media players.
+    # `open-on-workspace` takes precedence over `open-on-output`, so these apps
+    # intentionally carry no named-workspace assignment above.
+    {
+      matches = [
+        { app-id = "chromium-browser"; }
+        { app-id = "code"; }
+        { app-id = "org.qbittorrent.qBittorrent"; }
+        { app-id = "org.nicotine_plus.Nicotine"; }
+        { app-id = "com.obsproject.Studio"; }
+      ];
+      open-on-output = "DP-2";
+      default-column-width.proportion = 1.0;
+    }
     {
       matches = [
         { app-id = "ferdium"; }
         { app-id = "feishin"; }
-        { app-id = "com.github.th_ch.youtube_music"; }
+        { app-id = "com.github.th-ch.youtube-music"; }
       ];
-      open-on-workspace = "1-social";
+      open-on-output = "eDP-1";
       default-column-width.proportion = 0.5;
       block-out-from = "screencast";
     }

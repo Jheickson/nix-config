@@ -172,6 +172,7 @@ in {
               refresh = 60.000;
             };
             scale = 1.0;
+            transform = { rotation = 90; };
             position = {
               x = 0;
               y = 0;
@@ -185,8 +186,8 @@ in {
             };
             scale = 1.0;
             position = {
-              x = 1920;
-              y = 0;
+              x = 3000;
+              y = -116;
             };
           };
           "eDP-1" = {
@@ -197,8 +198,8 @@ in {
             };
             scale = 1.0;
             position = {
-              x = 961;
-              y = 1080;
+              x = 1080;
+              y = 840;
             };
           };
         };
