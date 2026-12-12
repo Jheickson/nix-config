@@ -94,7 +94,7 @@ in rec {
 
   # Wallpaper
   # ──────────────────────────────────────────────────────────────
-  wallpaperSource = ../../assets/wallpapers/Other/wallhaven-1qlg3w.png;
+  wallpaperSource = ../../assets/wallpapers/Cars/wallhaven-gwvyk7.jpg;
   # null → generate the colorscheme from wallpaperSource.
   # /path/to/image → generate the colorscheme from another image.
   schemeSource = null;
@@ -102,7 +102,7 @@ in rec {
   # "recolor" → recolor wallpaperSource using the selected scheme.
   # "invert" → invert wallpaperSource.
   # "recolor-invert" → invert, then recolor wallpaperSource.
-  wallpaperProcessing = "recolor";
+  wallpaperProcessing = "none";
   # "no", "crop", "fit", or "stretch".
   wallpaperResize = "crop";
   # Generated wallpaper destination; an implementation detail.
