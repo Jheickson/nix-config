@@ -198,20 +198,26 @@ let
     }
 
     # ── Output pinning ────────────────────────────────────────────────────────
-    # DP-2 (vertical monitor): full-width columns for Chromium, qBittorrent,
-    # Nicotine+, OBS and VSCode.
-    # eDP-1 (laptop panel): Ferdium + media players.
-    # `open-on-workspace` takes precedence over `open-on-output`, so these apps
-    # intentionally carry no named-workspace assignment above.
+    # Work group opens on its own "4-work" workspace (bound to eDP-1) as
+    # full-width columns. Nicotine+ and qBittorrent get a separate "6-downloads"
+    # workspace on the same output. Social/media group opens on "5-media"
+    # (DP-2) at half width. `open-on-workspace` takes precedence over
+    # `open-on-output`, so the output lives on the workspace declaration in
+    # settings.nix.
     {
       matches = [
         { app-id = "chromium-browser"; }
-        { app-id = "code"; }
-        { app-id = "org.qbittorrent.qBittorrent"; }
-        { app-id = "org.nicotine_plus.Nicotine"; }
         { app-id = "com.obsproject.Studio"; }
       ];
-      open-on-output = "DP-2";
+      open-on-workspace = "4-work";
+      default-column-width.proportion = 1.0;
+    }
+    {
+      matches = [
+        { app-id = "org.qbittorrent.qBittorrent"; }
+        { app-id = "org.nicotine_plus.Nicotine"; }
+      ];
+      open-on-workspace = "6-downloads";
       default-column-width.proportion = 1.0;
     }
     {
@@ -220,9 +226,15 @@ let
         { app-id = "feishin"; }
         { app-id = "com.github.th-ch.youtube-music"; }
       ];
-      open-on-output = "eDP-1";
+      open-on-workspace = "5-media";
       default-column-width.proportion = 0.5;
       block-out-from = "screencast";
+    }
+    # VSCode is not in either group above; it stays a full-width DP-2 column.
+    {
+      matches = [ { app-id = "code"; } ];
+      open-on-output = "DP-2";
+      default-column-width.proportion = 1.0;
     }
 
     # ── Privacy apps (laptop screen, maximized, hidden from screencast) ───────

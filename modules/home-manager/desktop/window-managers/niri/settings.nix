@@ -156,12 +156,22 @@ in {
 
         # Named workspaces. Order = key order. Browsing pinned to external monitor;
         # niri auto-places it on the focused output if HDMI-A-1 is absent.
+        # 4-work and 5-media hold the output-pinned app groups (see rules.nix).
         workspaces = {
           "1-social" = {};
           "2-browsing" = {
             open-on-output = "HDMI-A-1";
           };
           "3-coding" = {};
+          "4-work" = {
+            open-on-output = "eDP-1";
+          };
+          "5-media" = {
+            open-on-output = "DP-2";
+          };
+          "6-downloads" = {
+            open-on-output = "eDP-1";
+          };
         };
 
         outputs = {
