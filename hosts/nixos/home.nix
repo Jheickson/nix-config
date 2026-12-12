@@ -31,6 +31,8 @@
   # HM master renamed to `programs.rofi.settings.font`. rofi is not used here
   # (see modules/_archive), so drop the target instead of theming it.
   stylix.targets.rofi.enable = false;
+  # Stylix's wayprompt target sets `programs.wayprompt.*`, removed with the package.
+  stylix.targets.wayprompt.enable = false;
 
   # Home Manager needs a bit of information about you and the paths it should
   # manage.
