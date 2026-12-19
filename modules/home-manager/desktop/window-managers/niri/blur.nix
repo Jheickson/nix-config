@@ -5,7 +5,9 @@
   ...
 }:
 let
-  blurKdl = ''
+  # Raw KDL additions the pinned niri-flake settings schema doesn't model yet,
+  # appended to the generated config and validated by niri itself.
+  extraKdl = ''
 
     // niri v26.04 background-effect — regular (non-xray) blur
     // raw KDL because niri-flake schema lacks background-effect (PR sodiboo/niri-flake#1731)
@@ -33,6 +35,18 @@ let
         noise 0.03
         saturation 1.0
     }
+
+    // Per-output layout override (niri 25.11+): DP-2 (the vertical Philips
+    // monitor) opens every new column full width, overriding the global 0.5
+    // default-column-width. raw KDL because niri-flake schema lacks
+    // outputs.<name>.layout (sodiboo/niri-flake#1404).
+    output "DP-2" {
+        layout {
+            default-column-width {
+                proportion 1.0
+            }
+        }
+    }
   '';
 in
 {
@@ -41,12 +55,12 @@ in
       # Use runCommandLocal (not writeText) so store path string context
       # in niriConfig is tracked properly via stdenv.mkDerivation, avoiding
       # the "builtins.derivation without proper context" warning.
-      raw = pkgs.runCommandLocal "niri-config-with-blur.kdl" {
+      raw = pkgs.runCommandLocal "niri-config-with-extras.kdl" {
         niriConfig = config.programs.niri.finalConfig;
         preferLocalBuild = true;
       } ''
         printf '%s' "$niriConfig" > "$out"
-        printf '%s' '${blurKdl}' >> "$out"
+        printf '%s' '${extraKdl}' >> "$out"
       '';
     in
     pkgs.runCommand "niri-config-validated" { } ''

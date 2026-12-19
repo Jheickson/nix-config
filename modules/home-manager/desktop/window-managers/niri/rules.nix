@@ -201,7 +201,8 @@ let
     # Work group opens on its own "4-work" workspace (bound to eDP-1) as
     # full-width columns. Nicotine+ and qBittorrent get a separate "6-downloads"
     # workspace on the same output. Social/media group opens on "5-media"
-    # (DP-2) at half width. `open-on-workspace` takes precedence over
+    # (DP-2); that output's layout defaults every new column to full width
+    # (see the raw KDL in blur.nix). `open-on-workspace` takes precedence over
     # `open-on-output`, so the output lives on the workspace declaration in
     # settings.nix.
     {
@@ -227,7 +228,6 @@ let
         { app-id = "com.github.th-ch.youtube-music"; }
       ];
       open-on-workspace = "5-media";
-      default-column-width.proportion = 0.5;
       block-out-from = "screencast";
     }
     # VSCode is not in either group above; it stays a full-width DP-2 column.

@@ -187,6 +187,9 @@ in {
               x = 0;
               y = 0;
             };
+            # Open every new column full width on DP-2. Appended as raw KDL in
+            # blur.nix because the niri-flake schema lacks
+            # outputs.<name>.layout (sodiboo/niri-flake#1404).
           };
           "HDMI-A-1" = {
             mode = {
