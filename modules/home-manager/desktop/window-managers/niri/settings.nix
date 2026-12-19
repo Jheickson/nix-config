@@ -253,6 +253,14 @@ in {
           };
           shadow = {
             enable = true;
+            # Hard, old-PC-style drop shadow: crisp edges (no blur), almost opaque.
+            softness = 0.0;
+            spread = 0.0;
+            offset = {
+              x = 12.0;
+              y = 12.0;
+            };
+            color = "#000000e6";
           };
           preset-column-widths = [
             {proportion = 0.25;}
