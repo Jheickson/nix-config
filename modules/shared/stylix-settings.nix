@@ -43,7 +43,7 @@ in rec {
   # ──────────────────────────────────────────────────────────────
   # null → generate a scheme from an image.
   # "rebecca" → scrubbed copy of the base16-schemes flake input's base16/rebecca.yaml.
-  themeSource = null;
+  themeSource = "linux-vt";
   # "iris", "matugen" or "hellwal" (only used when themeSource = null).
   generator = "hellwal";
   # "dark" or "light" (unused by hellwal: hellwalPolarity below is derived
@@ -94,7 +94,7 @@ in rec {
 
   # Wallpaper
   # ──────────────────────────────────────────────────────────────
-  wallpaperSource = ../../assets/wallpapers/Cars/wallhaven-gwvyk7.jpg;
+  wallpaperSource = ../../assets/wallpapers/Minimalistic/wallhaven-0pxw73.png;
   # null → generate the colorscheme from wallpaperSource.
   # /path/to/image → generate the colorscheme from another image.
   schemeSource = null;
@@ -102,7 +102,7 @@ in rec {
   # "recolor" → recolor wallpaperSource using the selected scheme.
   # "invert" → invert wallpaperSource.
   # "recolor-invert" → invert, then recolor wallpaperSource.
-  wallpaperProcessing = "none";
+  wallpaperProcessing = "recolor";
   # "no", "crop", "fit", or "stretch".
   wallpaperResize = "crop";
   # Generated wallpaper destination; an implementation detail.
