@@ -198,13 +198,13 @@ let
     }
 
     # ── Output pinning ────────────────────────────────────────────────────────
-    # Work group opens on its own "4-work" workspace (bound to eDP-1) as
-    # full-width columns. Nicotine+ and qBittorrent get a separate "6-downloads"
-    # workspace on the same output. Social/media group opens on "5-media"
-    # (DP-2); that output's layout defaults every new column to full width
-    # (see the raw KDL in blur.nix). `open-on-workspace` takes precedence over
-    # `open-on-output`, so the output lives on the workspace declaration in
-    # settings.nix.
+    # Work group opens on its own "4-work" workspace (bound to the laptop
+    # screen, eDP-1) as full-width columns. Nicotine+ and qBittorrent get a
+    # separate "6-downloads" workspace on the same output (eDP-1, not eDP-2).
+    # Social/media group opens on "5-media" (DP-2); that output's layout
+    # defaults every new column to full width (see the raw KDL in blur.nix).
+    # `open-on-workspace` takes precedence over `open-on-output`, so the
+    # workspace declaration in settings.nix is the effective pin.
     {
       matches = [
         { app-id = "chromium-browser"; }
@@ -213,12 +213,34 @@ let
       open-on-workspace = "4-work";
       default-column-width.proportion = 1.0;
     }
+    # qBittorrent: generic rule applies to every window, including the
+    # torrent confirmation / add dialog (whose title is the torrent name or
+    # URL, not "qBittorrent ..."). It opens floating at 75% width on the same
+    # downloads group.
     {
       matches = [
         { app-id = "org.qbittorrent.qBittorrent"; }
+      ];
+      open-on-workspace = "6-downloads";
+      open-on-output = "eDP-1";
+      open-floating = true;
+      default-column-width.proportion = 0.75;
+    }
+    # qBittorrent main window ("qBittorrent v5.3.1") overrides the rule above
+    # and stays tiled full-width.
+    {
+      matches = [
+        { app-id = "org.qbittorrent.qBittorrent"; title = "^qBittorrent v"; }
+      ];
+      open-floating = false;
+      default-column-width.proportion = 1.0;
+    }
+    {
+      matches = [
         { app-id = "org.nicotine_plus.Nicotine"; }
       ];
       open-on-workspace = "6-downloads";
+      open-on-output = "eDP-1";
       default-column-width.proportion = 1.0;
     }
     {
