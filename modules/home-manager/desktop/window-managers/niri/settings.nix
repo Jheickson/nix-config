@@ -230,20 +230,9 @@ in {
           hide-when-typing = true;
         };
         layout = {
-          focus-ring = {
-            enable = true;
-            width = 2;
-            # Gradient across stylix base0D (blue) → base0E (magenta) for the
-            # focused column; high contrast against most base16 backgrounds.
-            active.gradient = {
-              from = "#${config.lib.stylix.colors.base0D}";
-              to = "#${config.lib.stylix.colors.base0E}";
-              angle = 45;
-              relative-to = "workspace-view";
-            };
-            inactive.color = "#${config.lib.stylix.colors.base03}30";
-            urgent.color = "#${config.lib.stylix.colors.base08}";
-          };
+          # Focus is shown via the shadow (active/inactive colors) instead of
+          # a focus ring. Niri shadows support only solid colors (no gradient).
+          focus-ring.enable = false;
           border = {
             enable = false;
             width = 2;
@@ -253,14 +242,17 @@ in {
           };
           shadow = {
             enable = true;
-            # Hard, old-PC-style drop shadow: crisp edges (no blur), almost opaque.
+            # Hard, old-PC-style drop shadow used as the focus indicator:
+            # crisp edges (no blur), offset bottom-right, colored by stylix.
+            # Active window gets a base0D drop shadow; others a dimmer base03 one.
             softness = 0.0;
             spread = 0.0;
             offset = {
               x = 12.0;
               y = 12.0;
             };
-            color = "#000000e6";
+            color = "#${config.lib.stylix.colors.base0D}";
+            inactive-color = "#${config.lib.stylix.colors.base03}80";
           };
           preset-column-widths = [
             {proportion = 0.25;}
