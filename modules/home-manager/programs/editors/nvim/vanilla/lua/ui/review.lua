@@ -1050,7 +1050,13 @@ function M.open()
 		return m.block(function()
 			local r = repo()
 			if not r then
-				return m.flex({ height = 1, padding = { 0, 1 }, align = "center", white_space = "nowrap" }, m.inline("Review", "MochiTitle"))
+				return m.flex({
+					height = 1,
+					padding = { 0, 1 },
+					align = "center",
+					white_space = "nowrap",
+					m.inline("Review", "MochiTitle"),
+				})
 			end
 			local left = {
 				m.inline(r.name, "MochiStrong"),
