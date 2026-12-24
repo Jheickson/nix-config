@@ -62,6 +62,9 @@ in
     withPython3 = true;
   };
 
+  # mochi.nvim review UI (:Review / <leader>gr)
+  xdg.configFile."nvim/lua/ui/review.lua".source = ./lua/ui/review.lua;
+
   stylix.targets.neovim = {
     enable = true;
     # Palette setup lives in colors/stylix.lua (needed for a named :colorscheme and the

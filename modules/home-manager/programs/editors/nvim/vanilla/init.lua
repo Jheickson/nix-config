@@ -729,6 +729,18 @@ vim.keymap.set("n", "<leader>gd", MiniDiff.toggle_overlay, { desc = "Git diff ov
 require("mini.git").setup()
 vim.keymap.set({ "n", "v" }, "<leader>gs", MiniGit.show_at_cursor, { desc = "Git show at cursor" })
 
+-- Review panel: working tree changes, diff preview, stage/unstage, commit
+local function open_review()
+	local ok, review = pcall(require, "ui.review")
+	if not ok then
+		vim.notify("Review UI is not available: " .. tostring(review), vim.log.levels.ERROR)
+		return
+	end
+	review.open()
+end
+vim.keymap.set("n", "<leader>gr", open_review, { desc = "Review changes" })
+vim.api.nvim_create_user_command("Review", open_review, { desc = "Open the git review panel" })
+
 -- Notifications (replaces the default bottom-right echo messages)
 require("mini.notify").setup()
 vim.notify = MiniNotify.make_notify()
