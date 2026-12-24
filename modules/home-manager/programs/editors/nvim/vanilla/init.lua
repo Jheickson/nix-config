@@ -984,16 +984,28 @@ end
 -- Startup screen (opens when nvim started with no file args)
 local starter = require("mini.starter")
 
--- Header: NVM logo + version line (like NVchad's logo + version)
+-- Header: Fastfetch art + version line
 local function starter_header()
 	local v = vim.version()
 	return table.concat({
-		"  ███╗   ██╗██╗   ██╗██╗███╗   ███╗",
-		"  ████╗  ██║██║   ██║██║████╗ ████║",
-		"  ██╔██╗ ██║██║   ██║██║██╔████╔██║",
-		"  ██║╚██╗██║╚██╗ ██╔╝██║██║╚██╔╝██║",
-		"  ██║ ╚████║ ╚████╔╝ ██║██║ ╚═╝ ██║",
-		"  ╚═╝  ╚═══╝  ╚═══╝  ╚═╝╚═╝     ╚═╝",
+		"⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣴⣿⡆⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀",
+		"⠀⠀⠀⠀⠀⠀⠀⠀⢀⣤⡀⠀⠀⠀⠀⠀⣿⣿⠇⠀⠀⠀⣴⣶⡄⠀⠀⠀⠀⠀",
+		"⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣧⠀⠀⠀⠀⠀⣾⣯⠀⠀⠀⠀⣿⣿⠃⠀⠀⠀⠀⠀",
+		"⠀⠀⠀⠀⠀⠀⠀⠀⠘⢿⣿⡀⠀⠀⠀⠀⣿⣿⠀⠀⠀⠀⣾⣏⠀⠀⠀⠀⠀⠀",
+		"⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⡇⠀⠀⠀⠀⣹⣿⠀⠀⠀⠀⣿⡟⠀⠀⠀⠀⣠⣦",
+		"⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⢿⣧⠀⠀⠀⠀⢻⣿⠀⠀⠀⢀⣿⠇⠀⠀⠀⠠⣿⠇",
+		"⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠸⣿⡄⠀⠀⠀⠀⠁⠀⠀⠀⠿⠟⠀⠀⠀⢀⣼⡟⠀",
+		"⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠘⠁⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⣼⡿⠁⠀",
+		"⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢰⣿⣿⣿⣶⣶⣿⣶⣄⣀⠀⠀⠀⠀⢸⡟⠁⠀⠀",
+		"⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⢸⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣶⣤⣤⡈⠀⠀⠀⠀",
+		"⣴⣶⣶⣄⠀⠀⠀⠀⠀⠀⠀⠀⢹⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠁⠀⠀⠀⠀",
+		"⠹⣿⣿⣿⡆⠀⠀⠀⠀⠀⢀⣤⣿⣿⡿⠀⠉⠉⢁⣾⣿⣽⣿⣿⡟⠀⠀⠀⠀⠀",
+		"⠀⠈⠻⣿⣧⡄⠀⠀⠀⠀⣨⣿⣿⢿⣿⠀⠀⠀⢨⣿⣿⣿⣿⣿⡇⠀⠀⠀⠀⠀",
+		"⠀⠀⠀⠈⠙⠁⠀⣀⠀⣈⣿⣿⣿⣾⣿⣦⡀⠀⢸⣿⣿⣿⣿⣿⡗⠀⠀⠀⠀⠀",
+		"⠀⠀⠀⠀⠀⠀⠀⣿⣿⣿⣿⣯⣿⣿⣿⣿⣿⣿⣾⣿⣿⣿⣿⣿⡇⠀⠀⠀⠀⠀",
+		"⠀⠀⠀⠀⠀⠀⠀⠈⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠇⠀⠀⠀⠀⠀",
+		"⠀⠀⠀⠀⠀⠀⠀⠀⠀⠙⢿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⣿⠏⠀⠀⠀⠀⠀⠀",
+		"⠀⠀⠀⠀⠀⠀⠀⠀⠀⠀⠈⠛⠿⣿⣿⣿⠿⠿⠿⠛⠛⠛⠉⠀⠀⠀⠀⠀⠀⠀",
 		"",
 		"  nvim v" .. v.major .. "." .. v.minor .. "." .. v.patch,
 	}, "\n")
@@ -1052,6 +1064,28 @@ local function starter_quick_actions()
 	}
 end
 
+-- Center the header's lines within the full content width so the art is
+-- centered on screen even when items/footer are wider than the art.
+local function center_starter_header(content)
+	local lines = starter.content_to_lines(content)
+	local max_width = 0
+	for _, line in ipairs(lines) do
+		max_width = math.max(max_width, vim.fn.strdisplaywidth(line))
+	end
+	for i, content_line in ipairs(content) do
+		for _, unit in ipairs(content_line) do
+			if unit.type == "header" then
+				local pad = math.floor((max_width - vim.fn.strdisplaywidth(lines[i])) / 2)
+				if pad > 0 then
+					table.insert(content_line, 1, { string = string.rep(" ", pad), type = "empty", hl = nil })
+				end
+				break
+			end
+		end
+	end
+	return content
+end
+
 starter.setup({
 	header = starter_header,
 	footer = starter_footer,
@@ -1063,9 +1097,10 @@ starter.setup({
 		starter.sections.builtin_actions(),
 	},
 	content_hooks = {
-		starter.gen_hook.padding(3, 2), -- breathing room around the content
+		starter.gen_hook.padding(0, 2), -- vertical breathing room, no horizontal offset
 		starter.gen_hook.indexing("all", { "Builtin actions" }), -- numbered list; type the number to jump
 		starter.gen_hook.adding_bullet(), -- keep the "░ " bullets
+		center_starter_header, -- center the header art itself, not just the whole block
 		starter.gen_hook.aligning("center", "center"), -- keep the centered layout
 	},
 })
