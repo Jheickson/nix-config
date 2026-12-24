@@ -107,7 +107,6 @@ let
 
     # ── Coding workspace ──────────────────────────────────────────────────────
     # Bruno, dedicated nvim terminal — tiled at 50% width on workspace 3.
-    # VSCode is pinned to DP-2 in the output-pinning section below.
     # Bruno reports app-id "electron" (generic), so match by title to scope.
     # nvim ghostty launched via Mod+Shift+N with `--class=ghostty-nvim`; generic
     # ghostty windows keep default placement.
@@ -251,12 +250,6 @@ let
       ];
       open-on-workspace = "5-media";
       block-out-from = "screencast";
-    }
-    # VSCode is not in either group above; it stays a full-width DP-2 column.
-    {
-      matches = [ { app-id = "code"; } ];
-      open-on-output = "DP-2";
-      default-column-width.proportion = 1.0;
     }
 
     # ── Privacy apps (laptop screen, maximized, hidden from screencast) ───────
