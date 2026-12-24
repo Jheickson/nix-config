@@ -93,6 +93,10 @@
       url = "github:tinted-theming/schemes";
       flake = false;
     };
+    dotmatrix = {
+      url = "github:Gissio/font_DotMatrix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -111,6 +115,7 @@
       stylixConfig = import ./modules/shared/stylix-settings.nix {
         inherit pkgs;
         base16Schemes = inputs."base16-schemes";
+        dotmatrixPackage = inputs.dotmatrix.packages.${system}.dotmatrix-code;
       };
     in
     {

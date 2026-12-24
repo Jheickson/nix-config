@@ -1,6 +1,7 @@
 {
   pkgs,
   base16Schemes,
+  dotmatrixPackage,
   ...
 }: let
   # Raw upstream file: tinted-theming 0.11+ files carry trailing comments
@@ -34,8 +35,8 @@ in rec {
   # per-app configs all reference this; edit here only)
   # ──────────────────────────────────────────────────────────────
   font = {
-    package = pkgs.nerd-fonts.terminess-ttf;
-    name = "Terminess Nerd Font Mono";
+    package = dotmatrixPackage;
+    name = "DotMatrix Code";
   };
 
   # ──────────────────────────────────────────────────────────────
