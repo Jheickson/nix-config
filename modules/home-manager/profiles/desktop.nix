@@ -13,7 +13,8 @@
     # ../desktop/window-managers/umbriel
 
     # Notifications
-    ../desktop/notifications/dunst
+    # Tide Island only (Noctalia handles notifications itself).
+    # ../desktop/notifications/dunst
     # ../desktop/notifications/battery/battery-notify.nix
 
     # Programs
@@ -31,8 +32,9 @@
     ../programs/utilities/fastfetch.nix
     ../programs/utilities/gowall.nix
     ../programs/utilities/neoclear.nix
-    # ../programs/utilities/noctalia
-    ../programs/utilities/tide-island
+    ../programs/utilities/noctalia
+    # Tide Island (commented while Noctalia is active; uncomment to switch back).
+    # ../programs/utilities/tide-island
     ../programs/utilities/omp
     # ../programs/utilities/codex.nix
   ];

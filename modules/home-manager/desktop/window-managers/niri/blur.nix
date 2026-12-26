@@ -21,34 +21,32 @@ let
 
     // Noctalia v5 surfaces: disable xray for realistic blur.
     // blur regions are auto-published by Noctalia via ext-background-effects.
-    // Disabled while Noctalia is commented out in profiles/desktop.nix.
+    layer-rule {
+        match namespace="^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$"
+
+        background-effect {
+            xray false
+        }
+    }
+
+    // Tide Island layer surface (commented while Noctalia is active; uncomment
+    // to switch back). Tide sets WlrLayershell.namespace to "tide-island".
     // layer-rule {
-    //     match namespace="^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$"
+    //     match namespace="^tide-island$"
     //
     //     background-effect {
     //         xray false
     //     }
     // }
 
-    // Tide Island layer surface: disable xray so it blurs windows behind it
-    // instead of the wallpaper. Tide sets WlrLayershell.namespace to
-    // "tide-island" (not the "quickshell:*" namespace used by other shells).
-    layer-rule {
-        match namespace="^tide-island$"
-
-        background-effect {
-            xray false
-        }
-    }
-
-    // Fallback for any other Quickshell layer surfaces (e.g. lockscreen).
-    layer-rule {
-        match namespace="^quickshell:.*"
-
-        background-effect {
-            xray false
-        }
-    }
+    // Fallback for other Quickshell layer surfaces (Tide Island only).
+    // layer-rule {
+    //     match namespace="^quickshell:.*"
+    //
+    //     background-effect {
+    //         xray false
+    //     }
+    // }
 
     blur {
         passes 2

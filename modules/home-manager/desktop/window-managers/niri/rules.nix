@@ -286,15 +286,15 @@ in
         # Match that to place awww's surfaces within the backdrop.
         matches = [
           { namespace = "awww-daemon"; }
-          # { namespace = "^noctalia-wallpaper*"; }
+          { namespace = "^noctalia-wallpaper*"; }
         ];
         place-within-backdrop = true;
       }
-      {
-        # Tide Island overlays (island, panels, OSD) stay out of screencasts.
-        matches = [ { namespace = "^quickshell:.*"; } ];
-        block-out-from = "screencast";
-      }
+      # Tide Island overlays (commented while Noctalia is active).
+      # {
+      #   matches = [ { namespace = "^quickshell:.*"; } ];
+      #   block-out-from = "screencast";
+      # }
     ];
     # Make the workspace background transparent so wallpapers placed within
     # the backdrop (e.g. awww) remain stationary and don't move with workspaces.

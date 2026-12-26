@@ -60,8 +60,9 @@
     # Programs
     ../../modules/nixos/programs/nix-ld.nix
     ../../modules/nixos/programs/packages.nix
-    # ../../modules/nixos/programs/noctalia.nix
-    ../../modules/nixos/programs/tide-island.nix
+    ../../modules/nixos/programs/noctalia.nix
+    # Tide Island (commented while Noctalia is active; uncomment to switch back).
+    # ../../modules/nixos/programs/tide-island.nix
     ../../modules/nixos/programs/nicotine-plus.nix
     ../../modules/nixos/programs/base.nix
     ../../modules/nixos/programs/direnv.nix

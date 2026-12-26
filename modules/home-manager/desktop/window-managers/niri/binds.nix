@@ -11,39 +11,42 @@
       brightnessctl = spawn "${pkgs.brightnessctl}/bin/brightnessctl";
       playerctl = spawn "${pkgs.playerctl}/bin/playerctl";
 
-      # Helper for Noctalia IPC commands (kept for reference while Noctalia is
-      # disabled in profiles/desktop.nix).
-      # noctalia = cmd: [ "noctalia" "msg" ] ++ (pkgs.lib.splitString " " cmd);
+      # Helper for Noctalia IPC commands. v5 reworked the CLI: the v4 form
+      # `noctalia-shell ipc --any-display call <ns> <action>` is now
+      # `noctalia msg <command> [args]` (panels via `panel-toggle <id>`,
+      # session actions via `session <action>`). msg talks to the running
+      # instance over a socket, so the old --any-display flag is gone.
+      noctalia = cmd: [ "noctalia" "msg" ] ++ (pkgs.lib.splitString " " cmd);
 
-      # Helper for Tide Island IPC commands. Quickshell 0.3.x needs the shell's
-      # config path (`-p`) to select the running instance; without it the CLI
-      # looks for the default config and exits before sending the IPC call.
-      # Use the configured package (patched in programs.tide-island) so the
-      # path matches the running service's `-p` argument.
-      tideIsland = config.programs.tide-island.package;
-      tide = target: method: [
-        "quickshell"
-        "ipc"
-        "--any-display"
-        "-p"
-        "${tideIsland}/share/tide-island"
-        "call"
-        target
-        method
-      ];
-
-      tideShortcutData = import ./tide-shortcuts.nix;
-      tideBinds = builtins.listToAttrs (
-        map (shortcut: {
-          name = shortcut.chord;
-          value.action =
-            if shortcut ? script
-            then spawn shortcut.script
-            else {
-              spawn = tide shortcut.target shortcut.method;
-            };
-        }) tideShortcutData.niri
-      );
+      # Tide Island IPC commands (commented while Noctalia is active; uncomment
+      # together with the imports and `tideBinds` below to switch back).
+      # Quickshell 0.3.x needs the shell's config path (`-p`) to select the
+      # running instance; use the configured package (patched in
+      # programs.tide-island) so the path matches the service's `-p` argument.
+      # tideIsland = config.programs.tide-island.package;
+      # tide = target: method: [
+      #   "quickshell"
+      #   "ipc"
+      #   "--any-display"
+      #   "-p"
+      #   "${tideIsland}/share/tide-island"
+      #   "call"
+      #   target
+      #   method
+      # ];
+      #
+      # tideShortcutData = import ./tide-shortcuts.nix;
+      # tideBinds = builtins.listToAttrs (
+      #   map (shortcut: {
+      #     name = shortcut.chord;
+      #     value.action =
+      #       if shortcut ? script
+      #       then spawn shortcut.script
+      #       else {
+      #         spawn = tide shortcut.target shortcut.method;
+      #       };
+      #   }) tideShortcutData.niri
+      # );
     in
     {
       # ── Media ─────────────────────────────────────────────────────────────
@@ -75,16 +78,20 @@
       # "Mod+Shift+Alt+S".action = screenshot-window;
 
       # ── Session ───────────────────────────────────────────────────────────
-      # Previous Noctalia bindings (Noctalia is disabled in profiles/desktop.nix).
-      # "Mod+L".action.spawn = noctalia "session lock";
-      # "Mod+Shift+L".action.spawn = noctalia "panel-toggle session-panel";
-      # Mod+L (tide-island-lock) is generated from ./tide-shortcuts.nix.
+      "Mod+L".action.spawn = noctalia "session lock";
+      "Mod+Shift+L".action.spawn = noctalia "panel-toggle session-panel";
+      # Tide Island: Mod+L is generated from ./tide-shortcuts.nix when active.
       "Ctrl+Alt+L".action = spawn "sh -c pgrep hyprlock || hyprlock";
 
-      # ── Tide Island UI ────────────────────────────────────────────────────
-      # Tide IPC binds are generated from ./tide-shortcuts.nix (also mirrored
-      # into the Tide Island settings app).
-      "Mod+Shift+Space".action = toggle-window-floating;
+      # ── Noctalia UI ───────────────────────────────────────────────────────
+      "Mod+D".action.spawn = noctalia "panel-toggle launcher";
+      "Mod+N".action.spawn = noctalia "panel-toggle notification-history";
+      "Mod+C".action.spawn = noctalia "panel-toggle control-center";
+
+      # Tide Island UI (commented while Noctalia is active).
+      # Tide IPC binds are generated from ./tide-shortcuts.nix and mirrored
+      # into the Tide Island settings app.
+      # "Mod+Shift+Space".action = toggle-window-floating;
 
       # ── Application Launchers ─────────────────────────────────────────────
       "Mod+Return".action = spawn "${pkgs.ghostty}/bin/ghostty";
@@ -92,8 +99,8 @@
       "Mod+Shift+C".action = spawn "code";
       "Mod+Shift+N".action = spawn "${pkgs.ghostty}/bin/ghostty" "--class=ghostty-nvim" "-e" "nvim";
       "Mod+E".action = spawn "luciole";
-      # "Mod+U".action = spawn "env XDG_CURRENT_DESKTOP=gnome gnome-control-center";
-      # Mod+U (Tide Island privacy & media activity) is generated from ./tide-shortcuts.nix.
+      "Mod+U".action = spawn "env XDG_CURRENT_DESKTOP=gnome gnome-control-center";
+      # Tide Island: Mod+U is generated from ./tide-shortcuts.nix (privacy toggle).
 
       # ── Focus / Navigation ────────────────────────────────────────────────
       # Column – left/right (Colemak_dh_wide: a/s)
@@ -150,8 +157,9 @@
       # Maximize / fullscreen
       "Mod+Shift+F".action = maximize-column;
       "Mod+Ctrl+F".action = fullscreen-window;
-      # Floating (moved from Mod+Space, now Tide Island Spotlight)
-      # "Mod+Space".action = toggle-window-floating;
+      # Floating
+      "Mod+Space".action = toggle-window-floating;
+      # Tide Island: Mod+Space was Spotlight; Mod+Shift+Space handled floating.
       # Consume / expel (column-level)
       "Mod+Comma".action = consume-window-into-column;
       "Mod+Period".action = expel-window-from-column;
@@ -169,5 +177,7 @@
       # ── Workspace / Monitor Movement ──────────────────────────────────────
       "Mod+Ctrl+Tab".action = move-workspace-to-monitor-next;
       "Mod+Shift+Tab".action = move-column-to-monitor-next;
-    } // tideBinds;
+    };
+  # Tide Island: append `// tideBinds` to the closing `};` above when
+  # re-enabling the Tide Island bindings.
 }

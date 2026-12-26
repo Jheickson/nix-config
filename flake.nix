@@ -66,6 +66,8 @@
       url = "github:noctalia-dev/noctalia-shell/cachix";
     };
 
+    # Kept declared while Tide Island is commented out so flake.lock retains
+    # the pinned revision for an easy switch back.
     tide-island = {
       url = "github:Bimbok/Tide-island-extended";
       inputs.nixpkgs.follows = "nixpkgs";
