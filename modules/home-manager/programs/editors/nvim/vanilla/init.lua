@@ -741,6 +741,18 @@ end
 vim.keymap.set("n", "<leader>gr", open_review, { desc = "Review changes" })
 vim.api.nvim_create_user_command("Review", open_review, { desc = "Open the git review panel" })
 
+-- History panel: commits on the current branch, local/pushed state and commit details
+local function open_history()
+	local ok, history = pcall(require, "ui.history")
+	if not ok then
+		vim.notify("History UI is not available: " .. tostring(history), vim.log.levels.ERROR)
+		return
+	end
+	history.open()
+end
+vim.keymap.set("n", "<leader>gh", open_history, { desc = "Review git history" })
+vim.api.nvim_create_user_command("History", open_history, { desc = "Open the git history panel" })
+
 -- Notifications (replaces the default bottom-right echo messages)
 require("mini.notify").setup()
 vim.notify = MiniNotify.make_notify()

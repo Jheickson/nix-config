@@ -62,8 +62,9 @@ in
     withPython3 = true;
   };
 
-  # mochi.nvim review UI (:Review / <leader>gr)
+  # mochi.nvim review/history UI (:Review / <leader>gr, :History / <leader>gh)
   xdg.configFile."nvim/lua/ui/review.lua".source = ./lua/ui/review.lua;
+  xdg.configFile."nvim/lua/ui/history.lua".source = ./lua/ui/history.lua;
 
   stylix.targets.neovim = {
     enable = true;

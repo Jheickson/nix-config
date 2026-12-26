@@ -14,9 +14,10 @@ local active -- the open instance, so :Review focuses it instead of stacking
 local function setup_theme()
 	Mochi.util.theme("Review", function(p)
 		return {
-			Bg = { fg = p.text, bg = p.base },
-			Border = { fg = p.border, bg = p.base },
-			PanelTitle = { fg = p.accent, bg = p.base, bold = true },
+			-- Keep the screen background transparent, like the rest of Neovim
+			Bg = { fg = p.text },
+			Border = { fg = p.border },
+			PanelTitle = { fg = p.accent, bold = true },
 			Branch = { fg = p.accent, bold = true },
 			Add = { fg = p.ok },
 			Del = { fg = p.err },
@@ -37,7 +38,7 @@ local function setup_theme()
 			EmptyIcon = { fg = p.ok, bold = true },
 			EmptyWarn = { fg = p.warn, bold = true },
 			Key = { fg = p.accent, bold = true },
-			InputBg = { fg = p.text, bg = p.base },
+			InputBg = { fg = p.text },
 		}
 	end)
 end
