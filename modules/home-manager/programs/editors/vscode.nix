@@ -14,8 +14,6 @@ in
   # editor.fontFamily / editor.fontSize / terminal.integrated.fontFamily here
   # to avoid conflicts with Stylix's theme module.
   programs.vscode.profiles.default.userSettings = {
-    # DotMatrix Code draws programming ligatures via calt; VS Code disables
-    # them unless fontLigatures is turned on.
     "editor.fontLigatures" = true;
     "editor.guides.bracketPairs" = true;
     "editor.linkedEditing" = true;
