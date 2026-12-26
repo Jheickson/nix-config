@@ -1,7 +1,6 @@
 {
   config,
   pkgs,
-  inputs,
   ...
 }:
 {
@@ -19,7 +18,9 @@
       # Helper for Tide Island IPC commands. Quickshell 0.3.x needs the shell's
       # config path (`-p`) to select the running instance; without it the CLI
       # looks for the default config and exits before sending the IPC call.
-      tideIsland = inputs.tide-island.packages.${pkgs.stdenv.hostPlatform.system}.default;
+      # Use the configured package (patched in programs.tide-island) so the
+      # path matches the running service's `-p` argument.
+      tideIsland = config.programs.tide-island.package;
       tide = target: method: [
         "quickshell"
         "ipc"
