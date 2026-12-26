@@ -41,7 +41,10 @@ let
   # island always boots on the clock capsule. Patch the backend to load it and
   # the shell to apply it on startup.
   tideIslandPackage = inputs.tide-island.packages.${system}.default.overrideAttrs (old: {
-    patches = (old.patches or [ ]) ++ [ ./dynamic-island-resting-state.patch ];
+    patches = (old.patches or [ ]) ++ [
+      ./dynamic-island-resting-state.patch
+      ./settings-app-fonts.patch
+    ];
   });
   quickshellPackage = inputs.tide-island.inputs.quickshell.packages.${system}.default;
 

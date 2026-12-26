@@ -1,0 +1,21 @@
+diff --git a/Tide-island-app/Theme.qml b/Tide-island-app/Theme.qml
+index f4f5042..3007898 100644
+--- a/Tide-island-app/Theme.qml
++++ b/Tide-island-app/Theme.qml
+@@ -47,8 +47,14 @@ QtObject {
+ 
+     readonly property int animationDuration: 160
+ 
+-    readonly property string textFontFamily: textFont.status === FontLoader.Ready ? textFont.name : "Inter"
+-    readonly property string titleFontFamily: titleFont.status === FontLoader.Ready ? titleFont.name : "Serif"
++    readonly property string configuredTextFontFamily: String(ConfigStore.value("textFontFamily", ""))
++    readonly property string configuredTitleFontFamily: String(ConfigStore.value("heroFontFamily", ""))
++    readonly property string textFontFamily: (configuredTextFontFamily !== "" && configuredTextFontFamily !== "Sans Serif")
++        ? configuredTextFontFamily
++        : (textFont.status === FontLoader.Ready ? textFont.name : "Inter")
++    readonly property string titleFontFamily: (configuredTitleFontFamily !== "" && configuredTitleFontFamily !== "Sans Serif")
++        ? configuredTitleFontFamily
++        : (titleFont.status === FontLoader.Ready ? titleFont.name : "Serif")
+     readonly property string interFontFamily: textFontFamily
+     readonly property string loraFontFamily: titleFontFamily
+     readonly property string fontFamily: textFontFamily
