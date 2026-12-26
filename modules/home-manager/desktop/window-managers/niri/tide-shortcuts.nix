@@ -33,16 +33,7 @@ let
     (ipc "Mod+Escape" "SUPER" "Escape" "tide" "togglePowerMenu")
     (ipc "Mod+Alt+N" "SUPER ALT" "N" "island" "toggleStyle")
     (ipc "Mod+Alt+R" "SUPER ALT" "R" "recorder" "toggle")
-    {
-      chord = "Mod+L";
-      script = "tide-island-lock";
-      app = {
-        mods = "SUPER";
-        key = "L";
-        target = "lock";
-        method = "lock";
-      };
-    }
+    (ipc "Mod+L" "SUPER" "L" "lock" "lock")
   ];
 in
 {

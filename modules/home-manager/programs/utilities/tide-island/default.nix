@@ -45,6 +45,18 @@ let
       ./dynamic-island-resting-state.patch
       ./settings-app-fonts.patch
     ];
+
+    # Upstream CMake creates tide-island-lock with
+    # $ENV{DESTDIR}${CMAKE_INSTALL_PREFIX}; under Nix both are $out, so the
+    # symlink fails to create and `tide-island-lock` is missing from bin/.
+    # Recreate it after install/fixup and point the desktop entries at the
+    # Nix store instead of /usr/bin.
+    postFixup = (old.postFixup or "") + ''
+      ln -sf tide-island "$out/bin/tide-island-lock"
+      for desktopFile in "$out/share/applications"/tide-island*.desktop; do
+        substituteInPlace "$desktopFile" --replace "/usr/bin/" "$out/bin/"
+      done
+    '';
   });
   quickshellPackage = inputs.tide-island.inputs.quickshell.packages.${system}.default;
 
