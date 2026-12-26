@@ -13,6 +13,7 @@
     # ../desktop/window-managers/umbriel
 
     # Notifications
+    ../desktop/notifications/dunst
     # ../desktop/notifications/battery/battery-notify.nix
 
     # Programs
