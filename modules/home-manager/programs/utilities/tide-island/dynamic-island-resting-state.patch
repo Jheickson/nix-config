@@ -1,0 +1,81 @@
+diff --git a/DynamicIslandWindow.qml b/DynamicIslandWindow.qml
+index f5ae8d2..2a7a8fa 100644
+--- a/DynamicIslandWindow.qml
++++ b/DynamicIslandWindow.qml
+@@ -1461,6 +1461,16 @@ PanelWindow {
+         property string transientCapsuleText: ""
+         property string restingState: normalizeRestingState(userConfig.dynamicIslandRestingState)
+         property string workspaceOriginSide: "none"
++
++        Component.onCompleted: {
++            Qt.callLater(function() {
++                const desiredResting = normalizeRestingState(userConfig.dynamicIslandRestingState);
++                if (desiredResting !== restingState)
++                    restingState = desiredResting;
++                if (restingState !== islandState)
++                    restoreRestingCapsule(true);
++            });
++        }
+         property string splitOriginSide: "none"
+         property var notificationHistoryModel: ListModel {}
+         property int unreadNotificationCount: 0
+diff --git a/backend/UserConfigBackend.cpp b/backend/UserConfigBackend.cpp
+index 26a2ab5..8f8b456 100644
+--- a/backend/UserConfigBackend.cpp
++++ b/backend/UserConfigBackend.cpp
+@@ -359,6 +359,11 @@ const QVariantList &UserConfigBackend::dynamicIslandLeftSwipeItems() const
+     return m_dynamicIslandLeftSwipeItems;
+ }
+ 
++QString UserConfigBackend::dynamicIslandRestingState() const
++{
++    return m_dynamicIslandRestingState;
++}
++
+ bool UserConfigBackend::disableAutoExpandOnTrackChange() const
+ {
+     return m_disableAutoExpandOnTrackChange;
+@@ -792,6 +797,7 @@ void UserConfigBackend::loadConfig()
+     updateField(this, m_dynamicIslandMiddleButton, jsonInt(configObject, QLatin1String("dynamicIslandMiddleButton"), 2), &UserConfigBackend::dynamicIslandMiddleButtonChanged);
+     updateField(this, m_dynamicIslandMiddleAction, jsonString(configObject, QLatin1String("dynamicIslandMiddleAction"), QStringLiteral("toggleClipboard")), &UserConfigBackend::dynamicIslandMiddleActionChanged);
+     updateField(this, m_dynamicIslandLeftSwipeItems, jsonArray(configObject, QLatin1String("dynamicIslandLeftSwipeItems"), defaultDynamicIslandLeftSwipeItems()), &UserConfigBackend::dynamicIslandLeftSwipeItemsChanged);
++    updateField(this, m_dynamicIslandRestingState, jsonString(configObject, QLatin1String("dynamicIslandRestingState"), QStringLiteral("normal")).toLower(), &UserConfigBackend::dynamicIslandRestingStateChanged);
+     updateField(this, m_disableAutoExpandOnTrackChange, jsonBool(configObject, QLatin1String("disableAutoExpandOnTrackChange"), false), &UserConfigBackend::disableAutoExpandOnTrackChangeChanged);
+     updateField(this, m_hoverExpandAction, jsonInt(configObject, QLatin1String("hoverExpandAction"), 1), &UserConfigBackend::hoverExpandActionChanged);
+     updateField(this, m_islandAutoHideEnabled, jsonBool(configObject, QLatin1String("islandAutoHideEnabled"), true), &UserConfigBackend::islandAutoHideEnabledChanged);
+diff --git a/backend/UserConfigBackend.h b/backend/UserConfigBackend.h
+index a8c29a9..54b5b04 100644
+--- a/backend/UserConfigBackend.h
++++ b/backend/UserConfigBackend.h
+@@ -51,6 +51,7 @@ class UserConfigBackend final : public QObject {
+     Q_PROPERTY(int dynamicIslandMiddleButton READ dynamicIslandMiddleButton NOTIFY dynamicIslandMiddleButtonChanged FINAL)
+     Q_PROPERTY(QString dynamicIslandMiddleAction READ dynamicIslandMiddleAction NOTIFY dynamicIslandMiddleActionChanged FINAL)
+     Q_PROPERTY(QVariantList dynamicIslandLeftSwipeItems READ dynamicIslandLeftSwipeItems NOTIFY dynamicIslandLeftSwipeItemsChanged FINAL)
++    Q_PROPERTY(QString dynamicIslandRestingState READ dynamicIslandRestingState NOTIFY dynamicIslandRestingStateChanged FINAL)
+     Q_PROPERTY(bool disableAutoExpandOnTrackChange READ disableAutoExpandOnTrackChange NOTIFY disableAutoExpandOnTrackChangeChanged FINAL)
+     Q_PROPERTY(int hoverExpandAction READ hoverExpandAction NOTIFY hoverExpandActionChanged FINAL)
+     Q_PROPERTY(bool islandAutoHideEnabled READ islandAutoHideEnabled NOTIFY islandAutoHideEnabledChanged FINAL)
+@@ -132,6 +133,7 @@ public:
+     int dynamicIslandMiddleButton() const;
+     QString dynamicIslandMiddleAction() const;
+     const QVariantList &dynamicIslandLeftSwipeItems() const;
++    QString dynamicIslandRestingState() const;
+     bool disableAutoExpandOnTrackChange() const;
+     int hoverExpandAction() const;
+     QString islandStyle() const;
+@@ -227,6 +229,7 @@ signals:
+     void dynamicIslandMiddleButtonChanged();
+     void dynamicIslandMiddleActionChanged();
+     void dynamicIslandLeftSwipeItemsChanged();
++    void dynamicIslandRestingStateChanged();
+     void disableAutoExpandOnTrackChangeChanged();
+     void islandStyleChanged();
+     void islandShowWorkspaceOnAutoHideChanged();
+@@ -313,6 +316,7 @@ private:
+     int m_dynamicIslandMiddleButton = 2;
+     QString m_dynamicIslandMiddleAction = QStringLiteral("toggleClipboard");
+     QVariantList m_dynamicIslandLeftSwipeItems;
++    QString m_dynamicIslandRestingState = QStringLiteral("normal");
+     bool m_islandShowWorkspaceOnAutoHide = true;
+     bool m_disableAutoExpandOnTrackChange = false;
+     QString m_islandStyle = QStringLiteral("island");

@@ -1,6 +1,7 @@
 {
   config,
   pkgs,
+  inputs,
   ...
 }:
 {
@@ -15,8 +16,33 @@
       # disabled in profiles/desktop.nix).
       # noctalia = cmd: [ "noctalia" "msg" ] ++ (pkgs.lib.splitString " " cmd);
 
-      # Helper for Tide Island IPC commands.
-      tide = target: method: [ "quickshell" "ipc" "call" target method ];
+      # Helper for Tide Island IPC commands. Quickshell 0.3.x needs the shell's
+      # config path (`-p`) to select the running instance; without it the CLI
+      # looks for the default config and exits before sending the IPC call.
+      tideIsland = inputs.tide-island.packages.${pkgs.stdenv.hostPlatform.system}.default;
+      tide = target: method: [
+        "quickshell"
+        "ipc"
+        "--any-display"
+        "-p"
+        "${tideIsland}/share/tide-island"
+        "call"
+        target
+        method
+      ];
+
+      tideShortcutData = import ./tide-shortcuts.nix;
+      tideBinds = builtins.listToAttrs (
+        map (shortcut: {
+          name = shortcut.chord;
+          value.action =
+            if shortcut ? script
+            then spawn shortcut.script
+            else {
+              spawn = tide shortcut.target shortcut.method;
+            };
+        }) tideShortcutData.niri
+      );
     in
     {
       # ── Media ─────────────────────────────────────────────────────────────
@@ -51,22 +77,13 @@
       # Previous Noctalia bindings (Noctalia is disabled in profiles/desktop.nix).
       # "Mod+L".action.spawn = noctalia "session lock";
       # "Mod+Shift+L".action.spawn = noctalia "panel-toggle session-panel";
-      "Mod+L".action = spawn "tide-island-lock";
+      # Mod+L (tide-island-lock) is generated from ./tide-shortcuts.nix.
       "Ctrl+Alt+L".action = spawn "sh -c pgrep hyprlock || hyprlock";
 
       # ── Tide Island UI ────────────────────────────────────────────────────
-      "Mod+Space".action.spawn = tide "tide" "toggleSpotlight";
+      # Tide IPC binds are generated from ./tide-shortcuts.nix (also mirrored
+      # into the Tide Island settings app).
       "Mod+Shift+Space".action = toggle-window-floating;
-      "Mod+D".action.spawn = tide "tide" "toggleApplicationLauncher";
-      "Mod+B".action.spawn = tide "tide" "toggleClipboard";
-      "Mod+G".action.spawn = tide "glance" "toggle";
-      "Mod+K".action.spawn = tide "tide" "toggleWeather";
-      "Mod+M".action.spawn = tide "tide" "togglePlayer";
-      "Mod+N".action.spawn = tide "tide" "toggleNotificationCenter";
-      "Mod+C".action.spawn = tide "tide" "toggleControlCenter";
-      "Mod+Escape".action.spawn = tide "tide" "togglePowerMenu";
-      "Mod+Alt+N".action.spawn = tide "island" "toggleStyle";
-      "Mod+Alt+R".action.spawn = tide "recorder" "toggle";
 
       # ── Application Launchers ─────────────────────────────────────────────
       "Mod+Return".action = spawn "${pkgs.ghostty}/bin/ghostty";
@@ -74,7 +91,8 @@
       "Mod+Shift+C".action = spawn "code";
       "Mod+Shift+N".action = spawn "${pkgs.ghostty}/bin/ghostty" "--class=ghostty-nvim" "-e" "nvim";
       "Mod+E".action = spawn "luciole";
-      "Mod+U".action = spawn "env XDG_CURRENT_DESKTOP=gnome gnome-control-center";
+      # "Mod+U".action = spawn "env XDG_CURRENT_DESKTOP=gnome gnome-control-center";
+      # Mod+U (Tide Island privacy & media activity) is generated from ./tide-shortcuts.nix.
 
       # ── Focus / Navigation ────────────────────────────────────────────────
       # Column – left/right (Colemak_dh_wide: a/s)
@@ -150,5 +168,5 @@
       # ── Workspace / Monitor Movement ──────────────────────────────────────
       "Mod+Ctrl+Tab".action = move-workspace-to-monitor-next;
       "Mod+Shift+Tab".action = move-column-to-monitor-next;
-    };
+    } // tideBinds;
 }

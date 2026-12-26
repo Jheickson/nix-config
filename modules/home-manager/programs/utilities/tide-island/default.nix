@@ -1,10 +1,48 @@
-{ pkgs, inputs, config, ... }:
+{ pkgs, inputs, config, stylixConfig, ... }:
 
 let
   inherit (config.lib.stylix) colors;
 
+  fontFamily = stylixConfig.font.name;
+  tideShortcuts = import ../../../desktop/window-managers/niri/tide-shortcuts.nix;
   system = pkgs.stdenv.hostPlatform.system;
-  tideIslandPackage = inputs.tide-island.packages.${system}.default;
+
+  # Tide Island settings merged into userconfig.json on every activation.
+  # Mirrors the current settings app state so a fresh userconfig keeps them.
+  managedUserConfig = {
+    iconFontFamily = fontFamily;
+    textFontFamily = fontFamily;
+    heroFontFamily = fontFamily;
+    timeFontFamily = fontFamily;
+    shortcutBindings = tideShortcuts.configApp;
+    dynamicIslandRestingState = "custom";
+    dynamicIslandLeftSwipeItems = [
+      "time"
+      "date"
+      "workspace"
+      "battery"
+      "cpu"
+      "ram"
+      "volume"
+      "cava"
+      "albumcover"
+      "trackname"
+    ];
+    clockFormat = "24";
+    islandStyle = "notch";
+    islandAutoHideEnabled = false;
+    islandAboveFullscreen = false;
+    hoverExpandAction = 0;
+    lyricsCavaEnabled = true;
+    weatherLocation = "Santarem, Pará";
+  };
+  # Upstream v1.5.0 reads `dynamicIslandRestingState` in QML but never exposes
+  # it from UserConfigBackend, so the key in userconfig.json is ignored and the
+  # island always boots on the clock capsule. Patch the backend to load it and
+  # the shell to apply it on startup.
+  tideIslandPackage = inputs.tide-island.packages.${system}.default.overrideAttrs (old: {
+    patches = (old.patches or [ ]) ++ [ ./dynamic-island-resting-state.patch ];
+  });
   quickshellPackage = inputs.tide-island.inputs.quickshell.packages.${system}.default;
 
   # Stylix-derived palette for Tide Island. Tide reads this file on startup and
@@ -64,4 +102,23 @@ in
   home.file.".config/tide-island/colors.json".text = builtins.toJSON {
     colors = palette;
   };
+
+  # Tide Island stores user tweaks (island style, sizes, etc.) in
+  # userconfig.json and its settings app writes that file directly, so keeping
+  # it as a read-only HM symlink would break the app. Instead merge the managed
+  # settings (Stylix fonts, Niri shortcut bindings, island settings) into the
+  # existing JSON on every activation; Tide hot-reloads the file.
+  home.activation.tideIslandConfig = config.lib.dag.entryAfter [ "writeBoundary" ] ''
+    set -eu
+    configDir="$HOME/.config/tide-island"
+    configFile="$configDir/userconfig.json"
+    ${pkgs.coreutils}/bin/mkdir -p "$configDir"
+    if [ ! -e "$configFile" ]; then
+      printf '{}\n' > "$configFile"
+    fi
+    ${pkgs.jq}/bin/jq --indent 4 \
+      --argjson managed '${builtins.toJSON managedUserConfig}' \
+      '. + $managed' "$configFile" > "$configFile.tmp"
+    ${pkgs.coreutils}/bin/mv "$configFile.tmp" "$configFile"
+  '';
 }
