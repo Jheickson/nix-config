@@ -30,7 +30,18 @@ let
     //     }
     // }
 
-    // Tide Island / Quickshell surfaces: disable xray for realistic blur.
+    // Tide Island layer surface: disable xray so it blurs windows behind it
+    // instead of the wallpaper. Tide sets WlrLayershell.namespace to
+    // "tide-island" (not the "quickshell:*" namespace used by other shells).
+    layer-rule {
+        match namespace="^tide-island$"
+
+        background-effect {
+            xray false
+        }
+    }
+
+    // Fallback for any other Quickshell layer surfaces (e.g. lockscreen).
     layer-rule {
         match namespace="^quickshell:.*"
 
