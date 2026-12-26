@@ -21,8 +21,18 @@ let
 
     // Noctalia v5 surfaces: disable xray for realistic blur.
     // blur regions are auto-published by Noctalia via ext-background-effects.
+    // Disabled while Noctalia is commented out in profiles/desktop.nix.
+    // layer-rule {
+    //     match namespace="^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$"
+    //
+    //     background-effect {
+    //         xray false
+    //     }
+    // }
+
+    // Tide Island / Quickshell surfaces: disable xray for realistic blur.
     layer-rule {
-        match namespace="^noctalia-(bar-[^\"]+|notification|dock|panel|attached-panel|osd)$"
+        match namespace="^quickshell:.*"
 
         background-effect {
             xray false

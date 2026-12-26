@@ -11,12 +11,12 @@
       brightnessctl = spawn "${pkgs.brightnessctl}/bin/brightnessctl";
       playerctl = spawn "${pkgs.playerctl}/bin/playerctl";
 
-      # Helper for Noctalia IPC commands. v5 reworked the CLI: the v4 form
-      # `noctalia-shell ipc --any-display call <ns> <action>` is now
-      # `noctalia msg <command> [args]` (panels via `panel-toggle <id>`,
-      # session actions via `session <action>`). msg talks to the running
-      # instance over a socket, so the old --any-display flag is gone.
-      noctalia = cmd: [ "noctalia" "msg" ] ++ (pkgs.lib.splitString " " cmd);
+      # Helper for Noctalia IPC commands (kept for reference while Noctalia is
+      # disabled in profiles/desktop.nix).
+      # noctalia = cmd: [ "noctalia" "msg" ] ++ (pkgs.lib.splitString " " cmd);
+
+      # Helper for Tide Island IPC commands.
+      tide = target: method: [ "quickshell" "ipc" "call" target method ];
     in
     {
       # ── Media ─────────────────────────────────────────────────────────────
@@ -48,14 +48,25 @@
       # "Mod+Shift+Alt+S".action = screenshot-window;
 
       # ── Session ───────────────────────────────────────────────────────────
-      "Mod+L".action.spawn = noctalia "session lock";
-      "Mod+Shift+L".action.spawn = noctalia "panel-toggle session-panel";
+      # Previous Noctalia bindings (Noctalia is disabled in profiles/desktop.nix).
+      # "Mod+L".action.spawn = noctalia "session lock";
+      # "Mod+Shift+L".action.spawn = noctalia "panel-toggle session-panel";
+      "Mod+L".action = spawn "tide-island-lock";
       "Ctrl+Alt+L".action = spawn "sh -c pgrep hyprlock || hyprlock";
 
-      # ── Noctalia UI ───────────────────────────────────────────────────────
-      "Mod+D".action.spawn = noctalia "panel-toggle launcher";
-      "Mod+N".action.spawn = noctalia "panel-toggle notification-history";
-      "Mod+C".action.spawn = noctalia "panel-toggle control-center";
+      # ── Tide Island UI ────────────────────────────────────────────────────
+      "Mod+Space".action.spawn = tide "tide" "toggleSpotlight";
+      "Mod+Shift+Space".action = toggle-window-floating;
+      "Mod+D".action.spawn = tide "tide" "toggleApplicationLauncher";
+      "Mod+B".action.spawn = tide "tide" "toggleClipboard";
+      "Mod+G".action.spawn = tide "glance" "toggle";
+      "Mod+K".action.spawn = tide "tide" "toggleWeather";
+      "Mod+M".action.spawn = tide "tide" "togglePlayer";
+      "Mod+N".action.spawn = tide "tide" "toggleNotificationCenter";
+      "Mod+C".action.spawn = tide "tide" "toggleControlCenter";
+      "Mod+Escape".action.spawn = tide "tide" "togglePowerMenu";
+      "Mod+Alt+N".action.spawn = tide "island" "toggleStyle";
+      "Mod+Alt+R".action.spawn = tide "recorder" "toggle";
 
       # ── Application Launchers ─────────────────────────────────────────────
       "Mod+Return".action = spawn "${pkgs.ghostty}/bin/ghostty";
@@ -120,8 +131,8 @@
       # Maximize / fullscreen
       "Mod+Shift+F".action = maximize-column;
       "Mod+Ctrl+F".action = fullscreen-window;
-      # Floating
-      "Mod+Space".action = toggle-window-floating;
+      # Floating (moved from Mod+Space, now Tide Island Spotlight)
+      # "Mod+Space".action = toggle-window-floating;
       # Consume / expel (column-level)
       "Mod+Comma".action = consume-window-into-column;
       "Mod+Period".action = expel-window-from-column;

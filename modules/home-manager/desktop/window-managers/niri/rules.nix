@@ -284,8 +284,16 @@ in
       {
         # `niri msg layers` shows the background namespace as "awww-daemon".
         # Match that to place awww's surfaces within the backdrop.
-        matches = [ { namespace = "awww-daemon"; }  { namespace = "^noctalia-wallpaper*"; } ];
+        matches = [
+          { namespace = "awww-daemon"; }
+          # { namespace = "^noctalia-wallpaper*"; }
+        ];
         place-within-backdrop = true;
+      }
+      {
+        # Tide Island overlays (island, panels, OSD) stay out of screencasts.
+        matches = [ { namespace = "^quickshell:.*"; } ];
+        block-out-from = "screencast";
       }
     ];
     # Make the workspace background transparent so wallpapers placed within

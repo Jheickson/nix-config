@@ -30,7 +30,8 @@
     ../programs/utilities/fastfetch.nix
     ../programs/utilities/gowall.nix
     ../programs/utilities/neoclear.nix
-    ../programs/utilities/noctalia
+    # ../programs/utilities/noctalia
+    ../programs/utilities/tide-island
     ../programs/utilities/omp
     # ../programs/utilities/codex.nix
   ];

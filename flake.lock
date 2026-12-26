@@ -911,6 +911,26 @@
         "type": "github"
       }
     },
+    "quickshell": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1792651682,
+        "narHash": "sha256-TiCGqLMpNIy7FERewgfKVluPsLVF96uc6x6xwZnMjdQ=",
+        "owner": "quickshell-mirror",
+        "repo": "quickshell",
+        "rev": "9b0f339b19057f4731bf3b48293307d7ef241671",
+        "type": "github"
+      },
+      "original": {
+        "owner": "quickshell-mirror",
+        "repo": "quickshell",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "base16-schemes": "base16-schemes",
@@ -927,6 +947,7 @@
         "noctalia": "noctalia",
         "omp": "omp",
         "stylix": "stylix",
+        "tide-island": "tide-island",
         "toofan": "toofan",
         "umbriel": "umbriel",
         "zen-browser": "zen-browser"
@@ -1045,6 +1066,27 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default",
+        "type": "github"
+      }
+    },
+    "tide-island": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "quickshell": "quickshell"
+      },
+      "locked": {
+        "lastModified": 1796539321,
+        "narHash": "sha256-D82a3gDrkdWzSz6fLnRfEAgw7m9IkifLGrhlF4vILPU=",
+        "owner": "Bimbok",
+        "repo": "Tide-island-extended",
+        "rev": "c779db9d32fe1e5da5208a4975fecb04fbda3c50",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Bimbok",
+        "repo": "Tide-island-extended",
         "type": "github"
       }
     },

@@ -66,6 +66,15 @@
       url = "github:noctalia-dev/noctalia-shell/cachix";
     };
 
+    tide-island = {
+      url = "github:Bimbok/Tide-island-extended";
+      inputs.nixpkgs.follows = "nixpkgs";
+      # Upstream pins an outdated Quickshell git URL; use the official GitHub
+      # mirror instead and keep its nixpkgs aligned with the system.
+      inputs.quickshell.url = "github:quickshell-mirror/quickshell";
+      inputs.quickshell.inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Luciole file manager — replaces Nemo (not in nixpkgs). Doubles as
     # the xdg-desktop-portal FileChooser backend for browser Save/Open
     # dialogs. Cachix branch: same guaranteed-cache-hit convention as
